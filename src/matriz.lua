@@ -1,9 +1,9 @@
 local checkType = require("checkType")
 
 
--- Definição da "classe" Matrix
-local Matrix = {}
-Matrix.__index = Matrix
+-- Definição da "classe" Matriz
+local Matriz = {}
+Matriz.__index = Matriz
 
 -- function apenas para definir a ordem da matriz
 local createMatriz = function(...) 
@@ -26,8 +26,7 @@ local createMatriz = function(...)
 end
 
 
-
-function Matrix.new(...)
+function Matriz.new(...)
     local args = {...}
     local m = createMatriz(...)
     local initial = type(args[2]) == "function" and args[2] or (args[3] or 0)
@@ -42,18 +41,18 @@ function Matrix.new(...)
           end
         end
     end
-    setmetatable(m, Matrix)
+    setmetatable(m, Matriz)
     return m
 end
 
-function Matrix.get(m, i, j)
+function Matriz.get(m, i, j)
     if i < 1 or i > m.nrows or j < 1 or j > m.ncols then
         error("Índices fora dos limites da matriz")
     end
     return m.data[i][j]
 end
 
-function Matrix.set(m, i, j, v)
+function Matriz.set(m, i, j, v)
     if i < 1 or i > m.nrows or j < 1 or j > m.ncols then
         error("Índices fora dos limites da matriz")
     end
@@ -61,7 +60,7 @@ function Matrix.set(m, i, j, v)
     return m
 end
 
-function Matrix.__tostring(m)
+function Matriz.__tostring(m)
     local s = ""
     for i = 1, m.nrows do
         s = s .. "| "
@@ -73,7 +72,7 @@ function Matrix.__tostring(m)
     return s
 end
 
-function Matrix.modify(m, v)
+function Matriz.modify(m, v)
   for i = 1, m.nrows do
     for j = 1, m.ncols do
       if type(v) == "function" then
@@ -86,11 +85,11 @@ function Matrix.modify(m, v)
   return m
 end
 
-function Matrix.__add(a, b)
+function Matriz.__add(a, b)
     if a.nrows ~= b.nrows or a.ncols ~= b.ncols then
         error("As matrizes devem ter as mesmas dimensões para adição.")
     end
-    local result = Matrix.new(a.nrows, a.ncols)
+    local result = Matriz.new(a.nrows, a.ncols)
     for i = 1, a.nrows do
         for j = 1, a.ncols do
             result.data[i][j] = a.data[i][j] + b.data[i][j]
@@ -99,11 +98,11 @@ function Matrix.__add(a, b)
     return result
 end
 
-function Matrix.__sub(a, b)
+function Matriz.__sub(a, b)
     if a.nrows ~= b.nrows or a.ncols ~= b.ncols then
         error("As matrizes devem ter as mesmas dimensões para subtração.")
     end
-    local result = Matrix.new(a.nrows, a.ncols)
+    local result = Matriz.new(a.nrows, a.ncols)
     for i = 1, a.nrows do
         for j = 1, a.ncols do
             result.data[i][j] = a.data[i][j] - b.data[i][j]
@@ -112,10 +111,10 @@ function Matrix.__sub(a, b)
     return result
 end
 
-function Matrix.__mul(a, b)
+function Matriz.__mul(a, b)
     if type(a) == "number" then
         -- Multiplicação escalar: número * matriz
-        local result = Matrix.new(b.nrows, b.ncols)
+        local result = Matriz.new(b.nrows, b.ncols)
         for i = 1, b.nrows do
             for j = 1, b.ncols do
                 result.data[i][j] = a * b.data[i][j]
@@ -124,7 +123,7 @@ function Matrix.__mul(a, b)
         return result
     elseif type(b) == "number" then
         -- Multiplicação escalar: matriz * número
-        local result = Matrix.new(a.nrows, a.ncols)
+        local result = Matriz.new(a.nrows, a.ncols)
         for i = 1, a.nrows do
             for j = 1, a.ncols do
                 result.data[i][j] = a.data[i][j] * b
@@ -136,7 +135,7 @@ function Matrix.__mul(a, b)
         if a.ncols ~= b.nrows then
             error("Dimensões incompatíveis para multiplicação de matrizes. Matriz A tem " .. a.ncols .. " colunas, mas matriz B tem " .. b.nrows .. " linhas.")
         end
-        local result = Matrix.new(a.nrows, b.ncols)
+        local result = Matriz.new(a.nrows, b.ncols)
         for i = 1, a.nrows do
             for j = 1, b.ncols do
                 local sum = 0
@@ -151,9 +150,9 @@ function Matrix.__mul(a, b)
 end
 
 
-function Matrix.__idiv(a, b)
+function Matriz.__idiv(a, b)
     if type(a) == "number" then
-        local result = Matrix.new(b.nrows, b.ncols)
+        local result = Matriz.new(b.nrows, b.ncols)
         for i = 1, b.nrows do
             for j = 1, b.ncols do
                 if b.data[i][j] == 0 then
@@ -167,7 +166,7 @@ function Matrix.__idiv(a, b)
         if b == 0 then
             error("Multiplicação de inversos por zero")
         end
-        local result = Matrix.new(a.nrows, a.ncols)
+        local result = Matriz.new(a.nrows, a.ncols)
         for i = 1, a.nrows do
             for j = 1, a.ncols do
                 result.data[i][j] = math.floor(a.data[i][j] / b)
@@ -180,8 +179,8 @@ function Matrix.__idiv(a, b)
 end
 
 
-function Matrix.__unm(m)
-    local result = Matrix.new(m.nrows, m.ncols)
+function Matriz.__unm(m)
+    local result = Matriz.new(m.nrows, m.ncols)
     for i = 1, m.nrows do
         for j = 1, m.ncols do
             result.data[i][j] = -m.data[i][j]
@@ -190,7 +189,7 @@ function Matrix.__unm(m)
     return result
 end
 
-function Matrix.__eq(a, b)
+function Matriz.__eq(a, b)
     if a.nrows ~= b.nrows or a.ncols ~= b.ncols then
         return false
     end
@@ -204,8 +203,8 @@ function Matrix.__eq(a, b)
     return true
 end
 
-function Matrix.transpose(self)
-    local result = Matrix.new(self.ncols, self.nrows)
+function Matriz.transpose(self)
+    local result = Matriz.new(self.ncols, self.nrows)
     for i = 1, self.nrows do
         for j = 1, self.ncols do
             result.data[j][i] = self.data[i][j]
@@ -215,31 +214,31 @@ function Matrix.transpose(self)
 end
 
 -- Adicionar métodos estáticos para criação especial
-function Matrix.identity(n)
-    local m = Matrix.new(n, n)
+function Matriz.identity(n)
+    local m = Matriz.new(n, n)
     for i = 1, n do
         m.data[i][i] = 1
     end
     return m
 end
 
-function Matrix.zeros(rows, cols)
-    return Matrix.new(rows, cols or rows, 0)
+function Matriz.zeros(rows, cols)
+    return Matriz.new(rows, cols or rows, 0)
 end
 
-function Matrix.ones(rows, cols)
-    return Matrix.new(rows, cols or rows, 1)
+function Matriz.ones(rows, cols)
+    return Matriz.new(rows, cols or rows, 1)
 end
 
 -- Método para obter dimensões
-function Matrix.size(m)
+function Matriz.size(m)
     return m.nrows, m.ncols
 end
 
 -- Verificação se a matriz é quadrada
-function Matrix.isSquare(m)
+function Matriz.isSquare(m)
     return m.nrows == m.ncols
 end
 
--- Fazer a biblioteca retornar a classe Matrix
-return Matrix
+-- Fazer a biblioteca retornar a classe Matriz
+return Matriz

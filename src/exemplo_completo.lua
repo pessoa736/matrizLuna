@@ -2,7 +2,7 @@
 -- Demonstra todas as funcionalidades disponíveis
 
 local matriz = require("matriz")
-local Matrix = matriz  -- Para manter compatibilidade com o código existente
+local Matriz = matriz  -- Para manter compatibilidade com o código existente
 
 print("🌙 MatrizLuna - Demonstração Completa")
 print("====================================\n")
@@ -11,11 +11,11 @@ print("====================================\n")
 print("1. CRIAÇÃO DE MATRIZES")
 print("----------------------")
 
-local A = Matrix.new(2, 3, 1)
+local A = Matriz.new(2, 3, 1)
 print("Matriz A (2x3 preenchida com 1):")
 print(A)
 
-local B = Matrix.new(2, 3, function(i, j) return i * j end)
+local B = Matriz.new(2, 3, function(i, j) return i * j end)
 print("Matriz B (2x3 com função i*j):")
 print(B)
 
@@ -23,15 +23,15 @@ print(B)
 print("2. MATRIZES ESPECIAIS")
 print("---------------------")
 
-local I = Matrix.identity(3)
+local I = Matriz.identity(3)
 print("Matriz Identidade 3x3:")
 print(I)
 
-local Z = Matrix.zeros(2, 4)
+local Z = Matriz.zeros(2, 4)
 print("Matriz de zeros 2x4:")
 print(Z)
 
-local O = Matrix.ones(3, 2)
+local O = Matriz.ones(3, 2)
 print("Matriz de uns 3x2:")
 print(O)
 
@@ -39,8 +39,8 @@ print(O)
 print("3. OPERAÇÕES ARITMÉTICAS")
 print("------------------------")
 
-local C = Matrix.new(2, 3, 2)
-local D = Matrix.new(2, 3, 1)
+local C = Matriz.new(2, 3, 2)
+local D = Matriz.new(2, 3, 1)
 
 print("Matriz C (2x3 preenchida com 2):")
 print(C)
@@ -68,7 +68,7 @@ print("3 * C (multiplicação escalar):")
 print(scalar_mult)
 
 -- Multiplicação de matrizes
-local E = Matrix.new(3, 2, function(i, j) return i + j end)
+local E = Matriz.new(3, 2, function(i, j) return i + j end)
 print("Matriz E (3x2):")
 print(E)
 
@@ -80,7 +80,7 @@ print(matrix_mult)
 print("5. MULTIPLICAÇÃO DE INVERSOS INTEIROS")
 print("------------------------------------")
 
-local F = Matrix.new(2, 2, 10)
+local F = Matriz.new(2, 2, 10)
 print("Matriz F (2x2 preenchida com 10):")
 print(F)
 
@@ -92,7 +92,7 @@ print(div_result)
 print("6. ACESSO E MODIFICAÇÃO")
 print("-----------------------")
 
-local G = Matrix.new(3, 3, 0)
+local G = Matriz.new(3, 3, 0)
 print("Matriz G inicial (3x3 de zeros):")
 print(G)
 
@@ -118,7 +118,7 @@ print(G)
 print("7. TRANSPOSIÇÃO")
 print("---------------")
 
-local H = Matrix.new(2, 4, function(i, j) return i * 10 + j end)
+local H = Matriz.new(2, 4, function(i, j) return i * 10 + j end)
 print("Matriz H (2x4):")
 print(H)
 
@@ -134,7 +134,7 @@ local rows, cols = H:size()
 print("Dimensões de H:", rows .. "x" .. cols)
 print("H é quadrada?", H:isSquare() and "Sim" or "Não")
 
-local I3 = Matrix.identity(3)
+local I3 = Matriz.identity(3)
 local i_rows, i_cols = I3:size()
 print("Dimensões da identidade:", i_rows .. "x" .. i_cols)
 print("Identidade é quadrada?", I3:isSquare() and "Sim" or "Não")
@@ -143,9 +143,9 @@ print("Identidade é quadrada?", I3:isSquare() and "Sim" or "Não")
 print("9. COMPARAÇÃO DE MATRIZES")
 print("-------------------------")
 
-local M1 = Matrix.new(2, 2, 5)
-local M2 = Matrix.new(2, 2, 5)
-local M3 = Matrix.new(2, 2, 3)
+local M1 = Matriz.new(2, 2, 5)
+local M2 = Matriz.new(2, 2, 5)
+local M3 = Matriz.new(2, 2, 3)
 
 print("M1 == M2?", M1 == M2 and "Sim" or "Não")
 print("M1 == M3?", M1 == M3 and "Sim" or "Não")
@@ -155,8 +155,8 @@ print("10. TRATAMENTO DE ERROS")
 print("-----------------------")
 
 print("Demonstrando validação de dimensões para soma...")
-local err_A = Matrix.new(2, 3, 1)
-local err_B = Matrix.new(3, 2, 1)
+local err_A = Matriz.new(2, 3, 1)
+local err_B = Matriz.new(3, 2, 1)
 
 local success, error_msg = pcall(function()
     return err_A + err_B  -- Isso causará erro
