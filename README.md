@@ -1,4 +1,8 @@
 
+<div align="center">
+    <img src="imgs/matrizLunarLogo.png" alt="MatrizLuna Logo" width="200"/>
+</div>
+
 # MatrizLuna 🌙
 
 Uma biblioteca de operações matriciais para **Luau**.
