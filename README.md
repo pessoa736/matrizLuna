@@ -1,44 +1,82 @@
 
 # MatrizLuna 🌙
 
-Uma biblioteca completa de operações matriciais para **Luau**.
+Uma biblioteca de operações matriciais para **Luau**.
 
 ## Funcionalidades
 
-- ✅ Criação de matrizes com dimensões personalizadas
-- ✅ Operações matemáticas básicas (+, -, *, multiplicação (int ou float) de inversos)
-- ✅ Multiplicação escalar e multiplicação de matrizes
-- ✅ Transposição de matrizes
-- ✅ Matrizes especiais (identidade, zeros, ones)
-- ✅ Modificação de elementos com funções
-- ✅ Validação robusta de parâmetros
-- ✅ Formatação bonita para impressão
+- Criação de matrizes com dimensões e valores personalizados
+- Operações matemáticas básicas: soma, subtração, multiplicação escalar e matricial
+- Matrizes especiais: identidade, zeros, ones
+- Transposição, modificação e acesso de elementos
+- Impressão formatada
+- Validação de parâmetros
+
+## Instalação
+
+Basta copiar os arquivos `matriz.luau` e `matriz.d.luau` para seu projeto.
 
 ## Como usar
 
 ### Importação
 
+> **Importante:** O Luau CLI exige caminho relativo no require!
+
 ```lua
-local matriz = require("matriz")
+local matriz = require('./matriz.luau')
 ```
-> **Nota:** Para projetos Luau, use arquivos `.luau` e configure seu ambiente para rodar Luau.
 
 ### Criação de matrizes
 
 ```lua
-local A = matriz.new(3, 3, 0) -- Matriz 3x3 de zeros
-local B = matriz.new(2, 4, 5) -- Matriz 2x4 de cincos
-local C = matriz.new(2, 3, function(i, j) return i + j end) -- Função inicializadora
-
--- Matrizes especiais
-local I = matriz.identity(3)  -- Identidade 3x3
-local Z = matriz.zeros(2, 4)  -- 2x4 de zeros
-local O = matriz.ones(3, 3)   -- 3x3 de uns
+local A = matriz.new(2, 2, 5) -- Matriz 2x2 preenchida com 5
+local B = matriz.identity(2)  -- Matriz identidade 2x2
+local Z = matriz.zeros(2, 3)  -- Matriz 2x3 de zeros
+local O = matriz.ones(3, 2)   -- Matriz 3x2 de uns
 ```
 
-### Operações básicas
+### Operações
 
 ```lua
+local soma = A + B
+local produto = A * B
+```
+
+### Informações
+
+```lua
+local rows, cols = A:size()
+print("Dimensões de A:", rows .. "x" .. cols)
+print("A é quadrada?", A:isSquare() and "Sim" or "Não")
+```
+
+### Impressão
+
+```lua
+print(A)
+```
+
+## Exemplo completo
+
+```lua
+local matriz = require('./matriz.luau')
+
+local A = matriz.new(2, 2, 5)
+local B = matriz.identity(2)
+print("A + B:") print(A + B)
+print("A * B:") print(A * B)
+print("Matriz de zeros 2x3:") print(matriz.zeros(2, 3))
+print("Matriz de ones 3x2:") print(matriz.ones(3, 2))
+```
+
+## Observações
+
+- Sempre use require com caminho relativo: `require('./matriz.luau')`
+- Para usar em Roblox, adapte o require conforme o sistema de módulos da plataforma.
+
+## Licença
+
+Veja o arquivo LICENSE para detalhes.
 local A = matriz.new(2, 2, 1)
 local B = matriz.new(2, 2, 2)
 

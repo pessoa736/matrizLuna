@@ -1,7 +1,7 @@
 -- Exemplo completo da biblioteca MatrizLuna
 -- Demonstra todas as funcionalidades disponíveis
 
-local matriz = require("matriz")
+local matriz = require("./matriz")
 local Matriz = matriz  -- Para manter compatibilidade com o código existente
 
 print("🌙 MatrizLuna - Demonstração Completa")

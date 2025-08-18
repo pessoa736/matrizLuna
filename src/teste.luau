@@ -1,13 +1,9 @@
--- Demonstração do novo modo de importação da biblioteca MatrizLuna
--- Agora é possível importar simplesmente como: matriz = require('matriz')
 
-print("🌙 MatrizLuna - Nova Sintaxe de Importação")
-print("==========================================\n")
 
 -- Importação simples e intuitiva
-local matriz = require('matriz')
+local matriz = require('./matriz')
 
-print("1. Importação realizada com: local matriz = require('matriz')")
+print("1. Importação realizada com: local matriz = require('./matriz.luau')")
 print("2. Agora todas as funções estão disponíveis através do objeto 'matriz'")
 print()
 

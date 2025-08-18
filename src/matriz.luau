@@ -1,7 +1,8 @@
-local types = require("matriz.d")
+local types = require("./matriz.d")
 
 type matrizProps = types.matrizProps
 type modMatriz = types.modMatriz
+type TMatriz = types.TMatriz
 
 
 -- Definição da "classe" Matriz
@@ -22,14 +23,7 @@ local createMatriz = function(rows: number, cols: number): matrizProps
 end
 
 
-function Matriz.new(
-        cols: number, 
-        rows: number, 
-        initial: modMatriz | number
-    )
-    : modMatriz
-    
-
+function Matriz.new( cols: number, rows: number, initial: modMatriz | number)
     local m = createMatriz(cols, rows)
 
     for i = 1, m.nrows do
@@ -100,6 +94,13 @@ function Matriz.modify(m: matrizProps, v: number | ((i: number, j: number, value
         end
     end
     return m
+end
+function Matriz.map(m: matrizProps, v: ((i: number, j: number, value: number) -> number))
+    for i = 1, m.nrows do
+        for j = 1, m.ncols do
+            v(i, j, m.data[i][j])
+        end
+    end
 end
 
 
@@ -190,84 +191,118 @@ function Matriz.__mul(a: matrizProps | number, b: matrizProps | number)
 end
 
 
-function Matriz.__div(a: matrizProps | number, b: matrizProps | number)
+function Matriz.__div(a: matrizProps & number, b: matrizProps & number):matrizProps
 
     if type(a) == "table" and type(b) == "number" then
+        
         local _b = (1 / b)
         return a * _b
-    else
+    
+    elseif type(b) == "table" then
+        
         ---- daqui para baixo ainda em modificação
-        local _b = Matriz.new(b.ncols, b.nrows, function(i, j)
-            if b.data[i][j] == 0 then
+        local _b = Matriz.modify(b, function(i, j, value)
+            if value == 0 then
                 error("Divisão de inversos por zero na posição (" .. i .. ", " .. j .. ")")
             end
-            return 1 / b.data[i][j]
+            return 1 / value
         end)
+        
         return _b * a
+
+    else
+        error("Divisão de matrizes não suportada.")
     end
 end
 
 
+
+function Matriz.__idiv(a: matrizProps & number, b: matrizProps & number):matrizProps
+    local m = a/b
+
+    return m:modify(function(i,j,value)
+        return math.floor(value)
+    end)
+end
+
 function Matriz.__unm(m)
-    local result = Matriz.new(m.nrows, m.ncols)
-    for i = 1, m.nrows do
-        for j = 1, m.ncols do
-            result.data[i][j] = -m.data[i][j]
-        end
-    end
-    return result
+    return m:modify(function(i, j, value)
+        return -value
+    end)
 end
 
 function Matriz.__eq(a, b)
+
     if a.nrows ~= b.nrows or a.ncols ~= b.ncols then
         return false
     end
-    for i = 1, a.nrows do
-        for j = 1, a.ncols do
-            if a.data[i][j] ~= b.data[i][j] then
-                return false
-            end
-        end
-    end
-    return true
+
+    local result: boolean
+
+    Matriz.map(a, function(i, j, value)
+        result = value == b.data[i][j]
+    end)
+
+    return result
 end
 
-function Matriz.transpose(self)
-    local result = Matriz.new(self.ncols, self.nrows)
-    for i = 1, self.nrows do
-        for j = 1, self.ncols do
-            result.data[j][i] = self.data[i][j]
+function Matriz.transpose(self: matrizProps)
+    local result = Matriz.new(self.ncols, self.nrows, 
+        function(i, j)
+            return self.data[j][i]
         end
-    end
+    )
     return result
 end
 
 -- Adicionar métodos estáticos para criação especial
-function Matriz.identity(n)
-    local m = Matriz.new(n, n)
-    for i = 1, n do
-        m.data[i][i] = 1
-    end
+function Matriz.identity(n: number)
+    local m = Matriz.new(n, n, 
+        function(i, j)
+            return i == j and 1 or 0
+        end
+    )
     return m
 end
 
-function Matriz.zeros(rows, cols)
+function Matriz.zeros(rows: number, cols: number)
     return Matriz.new(rows, cols or rows, 0)
 end
 
-function Matriz.ones(rows, cols)
+function Matriz.ones(rows: number, cols: number)
     return Matriz.new(rows, cols or rows, 1)
 end
 
 -- Método para obter dimensões
-function Matriz.size(m)
+function Matriz.size(m: matrizProps)
     return m.nrows, m.ncols
 end
 
 -- Verificação se a matriz é quadrada
-function Matriz.isSquare(m)
+function Matriz.isSquare(m: matrizProps)
     return m.nrows == m.ncols
 end
 
--- Fazer a biblioteca retornar a classe Matriz
+
+-- Retorna a diagonal principal como uma lista
+function Matriz.diagonalPrincipal(m)
+    local diag = {}
+    local n = math.min(m.nrows, m.ncols)
+    for i = 1, n do
+        diag[#diag+1] = m.data[i][i]
+    end
+    return diag
+end
+
+-- Retorna a diagonal secundária como uma lista
+function Matriz.diagonalSecundaria(m)
+    local diag = {}
+    local n = math.min(m.nrows, m.ncols)
+    for i = 1, n do
+        diag[#diag+1] = m.data[i][n - i + 1]
+    end
+    return diag
+end
+
+
 return Matriz
